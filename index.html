@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo List</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="main-container">
+        <div class="container todo-container">
+            <header>
+                <h1>My Todo List</h1>
+            </header>
+            
+            <div class="todo-form">
+                <input 
+                    type="text" 
+                    id="todoInput" 
+                    placeholder="Add a new task..."
+                    class="todo-input"
+                >
+                <input 
+                    type="date" 
+                    id="dueDateInput" 
+                    class="due-date-input"
+                    title="Due date (optional)"
+                >
+                <button id="addBtn" class="add-btn">Add Task</button>
+            </div>
+
+            <div id="todoList" class="todo-list"></div>
+        </div>
+
+        <div class="container schedule-container">
+            <header class="calendar-header-container">
+                <h1>Calendar</h1>
+                <button id="addScheduleBtn" class="add-btn">Add Schedule</button>
+            </header>
+
+            <div id="scheduleList" class="schedule-list"></div>
+        </div>
+    </div>
+
+    <!-- Popup for editing/deleting calendar items -->
+    <div id="itemPopup" class="popup">
+        <div class="popup-content">
+            <div class="popup-header">
+                <h3 id="popupTitle">Item Details</h3>
+                <button class="popup-close" onclick="calendarApp.closeItemPopup()">×</button>
+            </div>
+            <div class="popup-body">
+                <div id="popupItemInfo"></div>
+            </div>
+            <div class="popup-footer">
+                <button class="popup-btn delete" id="popupDeleteBtn" onclick="calendarApp.deleteFromPopup()">Delete</button>
+                <button class="popup-btn edit" id="popupEditBtn" onclick="calendarApp.editFromPopup()">Edit</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for adding schedule -->
+    <div id="scheduleModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add Schedule</h2>
+                <button class="modal-close" onclick="calendarApp.closeModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="schedule-form">
+                    <input 
+                        type="text" 
+                        id="classNameInput" 
+                        placeholder="Class name..."
+                        class="schedule-input"
+                    >
+                    <div class="days-selector">
+                        <label style="font-size: 14px; color: #666; margin-bottom: 8px; display: block;">Select Days:</label>
+                        <div class="days-checkboxes">
+                            <label class="day-checkbox-label">
+                                <input type="checkbox" value="Monday" class="day-checkbox" id="dayMonday"> Monday
+                            </label>
+                            <label class="day-checkbox-label">
+                                <input type="checkbox" value="Tuesday" class="day-checkbox" id="dayTuesday"> Tuesday
+                            </label>
+                            <label class="day-checkbox-label">
+                                <input type="checkbox" value="Wednesday" class="day-checkbox" id="dayWednesday"> Wednesday
+                            </label>
+                            <label class="day-checkbox-label">
+                                <input type="checkbox" value="Thursday" class="day-checkbox" id="dayThursday"> Thursday
+                            </label>
+                            <label class="day-checkbox-label">
+                                <input type="checkbox" value="Friday" class="day-checkbox" id="dayFriday"> Friday
+                            </label>
+                            <label class="day-checkbox-label">
+                                <input type="checkbox" value="Saturday" class="day-checkbox" id="daySaturday"> Saturday
+                            </label>
+                            <label class="day-checkbox-label">
+                                <input type="checkbox" value="Sunday" class="day-checkbox" id="daySunday"> Sunday
+                            </label>
+                        </div>
+                    </div>
+                    <input 
+                        type="time" 
+                        id="startTimeInput" 
+                        class="schedule-input time-input"
+                        title="Start time"
+                    >
+                    <input 
+                        type="time" 
+                        id="endTimeInput" 
+                        class="schedule-input time-input"
+                        title="End time"
+                    >
+                    <input 
+                        type="text" 
+                        id="roomInput" 
+                        placeholder="Room..."
+                        class="schedule-input"
+                    >
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <label for="classColorInput" style="font-size: 14px; color: #666; white-space: nowrap;">Color:</label>
+                        <input 
+                            type="color" 
+                            id="classColorInput" 
+                            value="#7b1fa2"
+                            class="schedule-input color-input"
+                            title="Choose color for this class"
+                        >
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn cancel" onclick="calendarApp.closeModal()">Cancel</button>
+                <button class="modal-btn submit" onclick="calendarApp.addClass()">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
